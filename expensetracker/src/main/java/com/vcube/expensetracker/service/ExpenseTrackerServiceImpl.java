@@ -18,7 +18,7 @@ public class ExpenseTrackerServiceImpl implements ExpenseTrackerService {
 	
 	@Override
 	public ExpenseTracker createExpense(ExpenseTracker expenseTracker) {
-		return expenseTrackerRepo.save(expenseTracker);//creating the data
+		return expenseTrackerRepo.save(expenseTracker);//Insertation
 	}
 
 	@Override
@@ -32,20 +32,28 @@ public class ExpenseTrackerServiceImpl implements ExpenseTrackerService {
 	}
 
 	@Override
-	public ExpenseTracker getExpense(String category) {
-		// TODO Auto-generated method stub
-		return null;
+	public List<ExpenseTracker> getExpense(String category) {
+		return expenseTrackerRepo.findByCategory(category);
 	}
 
 	@Override
 	public ExpenseTracker updateExpanse(ExpenseTracker expenseTracker, Long expenseId) {
-		// TODO Auto-generated method stub
-		return null;
+		
+		ExpenseTracker	dbExpenseTracker = getExpense(expenseId);
+		dbExpenseTracker.setAmount(expenseTracker.getAmount());
+		dbExpenseTracker.setCategory(expenseTracker.getCategory());
+		dbExpenseTracker.setDescription(expenseTracker.getDescription());
+		dbExpenseTracker.setExpenseDate(expenseTracker.getExpenseDate());
+		dbExpenseTracker.setLocation(expenseTracker.getLocation());
+		dbExpenseTracker.setMerchantName(expenseTracker.getMerchantName());
+		dbExpenseTracker.setPaymentmode(expenseTracker.getPaymentmode());
+		dbExpenseTracker.setTitle(expenseTracker.getTitle());
+		return expenseTrackerRepo.save(dbExpenseTracker);
 	}
 
 	@Override
 	public void deleteExpense(Long expenseId) {
-		// TODO Auto-generated method stub
+		expenseTrackerRepo.deleteById(expenseId);
 		
 	}
 

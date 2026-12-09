@@ -18,7 +18,7 @@ public interface ExpenseTrackerService {
    public abstract ExpenseTracker getExpense(Long expenseId);
 	
 	// read the expense by category
-   public abstract ExpenseTracker getExpense(String category);
+   public abstract List<ExpenseTracker> getExpense(String category);
 	
 	//update expense
    public abstract ExpenseTracker updateExpanse(ExpenseTracker expenseTracker,Long expenseId);
